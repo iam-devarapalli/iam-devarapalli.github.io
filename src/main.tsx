@@ -11,7 +11,8 @@ type Filter = 'all' | Category;
 type Project = {category: Category; label: string; name: string; description: string; tech: string; icon: string; url?: string};
 type RevealProps = {children: ReactNode; className?: string; as?: 'div' | 'article'};
 const experience: Experience[]=[
- {date:'Current',title:'GlobalLogic',description:'Engineering experience across enterprise applications and intelligent software systems.'},
+ {date:'2026-Present',title:'ADP',description:'Engineering experience across enterprise applications and intelligent software systems.'},
+ {date:'2024-2026',title:'GlobalLogic',description:'Engineering experience across enterprise applications and intelligent software systems.'},
  {date:'2020–2024',title:'Staff Engineer · Altimetrik',description:'Led mobile engineering for DBS digibank in India and Indonesia. Owned UPI Scan & Pay, fund transfers, NEFT, RTGS and remittance integrations, collaborating with NPCI and supporting production rollouts.'},
  {date:'2019–2020',title:'Senior Android Developer · IBM',description:'Developed enterprise banking features and secure payment API integrations.'},
  {date:'2012–2019',title:'Earlier mobile engineering',description:'EGlobal InfoTech, ITWareIndia, Dhanush Infotech and Varaha. Developed Android, React Native and Ionic applications for fintech and government clients.'}
