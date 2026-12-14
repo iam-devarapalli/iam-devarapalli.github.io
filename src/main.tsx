@@ -18,7 +18,7 @@ const experience: Experience[]=[
  {date:'2012–2019',title:'Earlier mobile engineering',description:'EGlobal InfoTech, ITWareIndia, Dhanush Infotech and Varaha. Developed Android, React Native and Ionic applications for fintech and government clients.'}
 ];
 const skills: [string, string][]=[
- ['Agentic AI & LLMs','LangChain,LangGraph,LangSmith,RAG,MCP,Transformers,Vector databases,Agent Memory'],
+ ['Agentic AI & LLMs','LangChain,LangGraph,LangSmith,RAG,MCP,Transformers,Vector databases,Agent Memory,Tool Calling'],
  ['Data Science & ML','Python,NumPy,Pandas,SQL,scikit-learn,PyTorch,TensorFlow,XGBoost'],
  ['MLOps & Backend','FastAPI,Flask,Docker,MLflow,AWS SageMaker,ECS,ECR,CI/CD'],
  ['Full-stack & Mobile','React,React Native,Android,Python,Java,REST APIs,Clean Architecture']
