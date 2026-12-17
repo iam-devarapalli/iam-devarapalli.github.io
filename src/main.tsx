@@ -31,8 +31,7 @@ const projects: Project[]=[
  {category:'ml',label:'Case study',name:'Logistics ETA Prediction',description:'Analyzing delivery data and building time-to-delivery predictions.',tech:'Regression · Feature engineering',icon:'◷'},
  {category:'learn',label:'GitHub repository',name:'Python Complete Guide',description:'Python fundamentals, explanations and practical coding examples.',tech:'Python · Learning resources',icon:'{}',url:'https://github.com/iam-devarapalli/python-basics'},
  {category:'learn',label:'GitHub repository',name:'NumPy for Data Science',description:'A learning roadmap from arrays and broadcasting through linear algebra and ML from scratch.',tech:'Python · NumPy · Notebooks',icon:'∑',url:'https://github.com/iam-devarapalli/python-library-numpy'},
- {category:'learn',label:'GitHub repository',name:'Pandas for Data Science',description:'A learning roadmap from DataFrames and data manipulation through data cleaning, exploratory data analysis (EDA), and feature engineering.',tech:'Python · Learning resources',icon:'{}',url:'https://github.com/iam-devarapalli/python-library-pandas'}
-
+ {category:'learn',label:'GitHub repository',name:'Pandas for Data Science',description:'A learning roadmap from DataFrames and data manipulation through data cleaning, exploratory data analysis (EDA), and feature engineering.',tech:'Python · Learning resources',icon:'▦',url:'https://github.com/iam-devarapalli/python-library-pandas'}
 ];
 const github='https://github.com/iam-devarapalli';
 const linkedin='https://www.linkedin.com/in/devarapalli-srinivas/';
