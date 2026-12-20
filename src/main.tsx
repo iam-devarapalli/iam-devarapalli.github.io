@@ -21,7 +21,7 @@ const skills: [string, string][]=[
  ['Agentic AI & LLMs','LangChain,LangGraph,LangSmith,RAG,MCP,Transformers,Vector databases,Agent Memory,Tool Calling'],
  ['Data Science & ML','SQL,Python,NumPy,Pandas,MatplotLib,Seaborn,scikit-learn,PyTorch,TensorFlow,XGBoost'],
  ['MLOps & Backend','FastAPI,Flask,Docker,MLflow,AWS SageMaker,ECS,ECR,CI/CD'],
- ['Full-stack & Mobile','React,React Native,Android,Python,REST APIs,Clean Architecture']
+ ['Full-stack & Mobile','React,React Native,Android,Python,REST APIs']
 ];
 const projects: Project[]=[
  {category:'health',label:'Project concept',name:'SajviMed AI',description:'Medical information assistant concept using evidence retrieval and source-grounded answers to drug information questions.',tech:'RAG · Python · LLMs',icon:'+'},
