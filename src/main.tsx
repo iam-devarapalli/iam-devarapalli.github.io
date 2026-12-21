@@ -19,7 +19,7 @@ const experience: Experience[]=[
 ];
 const skills: [string, string][]=[
  ['Agentic AI & LLMs','LangChain,LangGraph,LangSmith,RAG,MCP,Transformers,Vector databases,Agent Memory,Tool Calling'],
- ['Data Science & ML','SQL,Python,NumPy,Pandas,MatplotLib,Seaborn,scikit-learn,PyTorch,TensorFlow,XGBoost'],
+ ['Data Science & Machine Learning','SQL,Python,NumPy,Pandas,MatplotLib,Seaborn,scikit-learn,PyTorch,TensorFlow,XGBoost'],
  ['MLOps & Backend','FastAPI,Flask,Docker,MLflow,AWS SageMaker,ECS,ECR,CI/CD'],
  ['Full-Stack & Mobile','TypeScript,React,React Native,Android,Python,Java,FastAPIs,REST APIs']
 ];
