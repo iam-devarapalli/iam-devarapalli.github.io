@@ -1,4 +1,4 @@
-name: Daily Repository Update
+name: Scheduled Commit Queue
 
 on:
   schedule:
@@ -10,8 +10,12 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: scheduled-commit-queue
+  cancel-in-progress: false
+
 jobs:
-  daily-commit:
+  publish:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,23 +23,58 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: main
+          fetch-depth: 0
 
-      - name: Update repository report
+      - name: Publish one pending commit
+        shell: bash
         run: |
-          mkdir -p automation
+          set -euo pipefail
 
-          echo "# Automated Portfolio Report" > automation/status.md
-          echo "Date: $(TZ=Asia/Kolkata date +%F)" >> automation/status.md
-          echo "Source files: $(git ls-files src | wc -l)" >> automation/status.md
+          git fetch --tags origin '+refs/heads/*:refs/remotes/origin/*'
 
-      - name: Commit and push
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add automation/status.md
-
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: daily automated portfolio report"
-            git push origin main
+          if ! git show-ref --verify --quiet refs/remotes/origin/scheduled-update; then
+            echo "Scheduled branch does not exist."
+            exit 0
           fi
+
+          BASE=$(git rev-parse origin/main)
+          QUEUE=$(git rev-parse origin/scheduled-update)
+
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          MARKER="refs/tags/scheduled-publish/$TODAY"
+
+          if git show-ref --verify --quiet "$MARKER"; then
+            echo "A commit has already been published today."
+            exit 0
+          fi
+
+          if ! git merge-base --is-ancestor "$BASE" "$QUEUE"; then
+            echo "Branches have diverged. Review before publishing."
+            exit 1
+          fi
+
+          NEXT_COMMIT=$(git rev-list --reverse --first-parent \
+            "$BASE..$QUEUE" | sed -n '1p')
+
+          if [ -z "$NEXT_COMMIT" ]; then
+            echo "No pending commits."
+            exit 0
+          fi
+
+          if [ "$(git rev-list --count "$BASE..$NEXT_COMMIT")" -ne 1 ]; then
+            echo "Cannot publish exactly one commit safely."
+            exit 1
+          fi
+
+          git log -1 --oneline "$NEXT_COMMIT"
+
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "Dry run successful. Nothing published."
+            exit 0
+          fi
+
+          git push --atomic origin \
+            "$NEXT_COMMIT:refs/heads/main" \
+            "$NEXT_COMMIT:$MARKER"
+
+          echo "One commit published successfully."
