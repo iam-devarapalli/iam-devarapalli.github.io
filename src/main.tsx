@@ -15,7 +15,7 @@ const experience: Experience[]=[
  {date:'2024-2026',title:'GlobalLogic',description:'WorkForce Software’s Time and Attendance solution automates employee work hours, attendance tracking, overtime, and leave management. It helps organizations improve payroll accuracy, ensure labor compliance, and optimize workforce productivity.'},
  {date:'2020–2024',title:'Staff Engineer · Altimetrik',description:'Led mobile engineering for DBS digibank in India and Indonesia. Owned UPI Scan & Pay, fund transfers, NEFT, RTGS and remittance integrations, collaborating with NPCI and supporting production rollouts.'},
  {date:'2019–2020',title:'Senior Android Developer · IBM',description:'Developed enterprise banking features and secure payment API integrations.'},
- {date:'2012–2019',title:'Earlier Mobile Engineering',description:'EGlobal InfoTech, ITWareIndia, Dhanush Infotech and Varaha. Developed Android, Cordova and Ionic applications for fintech and government clients.'}
+ {date:'2012–2019',title:'Earlier Mobile Engineering',description:'VarNaA Studio, The Seven Tech Labs, Varaha Consulting Pvt Ltd, Dhanush InfoTech, ITWare India and EGlobal InfoTech. Developed Android, Cordova and Ionic applications for fintech and government clients.'}
 ];
 const skills: [string, string][]=[
  ['Agentic AI & LLMs','LangChain,LangGraph,LangSmith,RAG,MCP,Transformers,Vector databases,Agent Memory,Tool Calling'],
