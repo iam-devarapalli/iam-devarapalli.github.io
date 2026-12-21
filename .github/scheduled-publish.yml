@@ -1,0 +1,41 @@
+name: Daily Repository Update
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+      timezone: 'Asia/Kolkata'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Update repository report
+        run: |
+          mkdir -p automation
+
+          echo "# Automated Portfolio Report" > automation/status.md
+          echo "Date: $(TZ=Asia/Kolkata date +%F)" >> automation/status.md
+          echo "Source files: $(git ls-files src | wc -l)" >> automation/status.md
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add automation/status.md
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily automated portfolio report"
+            git push origin main
+          fi
