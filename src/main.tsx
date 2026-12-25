@@ -64,7 +64,7 @@ function Header(){
  },[]);
  const {scrollYProgress}=useScroll();
  const progress=useSpring(scrollYProgress,{stiffness:130,damping:28});
- return <header><motion.div className="reading-progress" style={{scaleX:progress}}/><nav className="wrap"><a href="#home" className="brand"><span>SD</span> Srinivas<span className="accent">.</span></a><button id="menu" aria-expanded={menu} aria-label="Toggle navigation" onClick={()=>setMenu(v=>!v)}>Menu</button><div id="navlinks" className={menu?'open':''}>{navItems.map(item=><a key={item} href={'#'+item.toLowerCase()} className={active===item.toLowerCase()?'current':''} aria-current={active===item.toLowerCase()?'location':undefined} onClick={()=>setMenu(false)}>{item}</a>)}</div><button id="theme" aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' theme'} onClick={()=>setTheme(v=>v==='dark'?'light':'dark')}>{theme==='dark'?'☀':'☾'}</button></nav></header>
+ return <header><motion.div className="reading-progress" style={{scaleX:progress}}/><nav className="wrap"><a href="#home" className="brand"><span>SD</span> Srinivas Devarapalli<span className="accent">.</span></a><button id="menu" aria-expanded={menu} aria-label="Toggle navigation" onClick={()=>setMenu(v=>!v)}>Menu</button><div id="navlinks" className={menu?'open':''}>{navItems.map(item=><a key={item} href={'#'+item.toLowerCase()} className={active===item.toLowerCase()?'current':''} aria-current={active===item.toLowerCase()?'location':undefined} onClick={()=>setMenu(false)}>{item}</a>)}</div><button id="theme" aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' theme'} onClick={()=>setTheme(v=>v==='dark'?'light':'dark')}>{theme==='dark'?'☀':'☾'}</button></nav></header>
 }
 function RoleTicker(){
  const reduced=useReducedMotion();
