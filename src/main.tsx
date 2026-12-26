@@ -24,7 +24,7 @@ const skills: [string, string][]=[
  ['Full-Stack & Mobile','TypeScript,React,React Native,Android,Python,Java,FastAPIs,REST APIs']
 ];
 const projects: Project[]=[
- {category:'health',label:'Project concept',name:'SajviMed AI',description:'Medical information assistant concept using evidence retrieval and source-grounded answers to drug information questions.',tech:'RAG · Python · LLMs',icon:'+'},
+ {category:'health',label:'Project concept',name:'SajviMed AI',description:'Medical information assistant concept using evidence retrieval and source-grounded answers to drug information questions.',tech:'RAG · Python · LLMs',icon:'+',url:'https://iam-devarapalli.github.io/sajvimed-ai/'},
  {category:'health',label:'Project concept',name:'AI Evidence Review Copilot',description:'Evidence synthesis workflow that links generated claims to source passages and supports reviewer oversight.',tech:'Agentic AI · RAG · Evaluation',icon:'≋'},
  {category:'health',label:'Project concept',name:'Pharma SOP Assistant',description:'Document retrieval and question answering for pharmaceutical standard operating procedures.',tech:'Document AI · Retrieval',icon:'▤'},
  {category:'ml',label:'Case study',name:'Mobility Driver Churn',description:'Exploratory analysis and predictive modeling for driver retention.',tech:'Pandas · Classification · EDA',icon:'↗'},
