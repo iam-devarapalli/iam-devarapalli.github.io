@@ -24,7 +24,7 @@ const skills: [string, string][]=[
  ['Full-Stack & Mobile','TypeScript,React,React Native,Android,Python,Java,FastAPIs,REST APIs']
 ];
 const projects: Project[]=[
- {category:'health',label:'Project concept',name:'SajviMed AI',description:'Medical information assistant concept using evidence retrieval and source-grounded answers to drug information questions.',tech:'RAG · Python · LLMs',icon:'+'},
+ {category:'health',label:'Project concept',name:'SajviMed AI',description:'Medical information assistant concept using evidence retrieval and source-grounded answers to drug information questions.',tech:'RAG · Python · LLMs',icon:'+',url:'https://iam-devarapalli.github.io/sajvimed-ai/'},
  {category:'health',label:'Project concept',name:'AI Evidence Review Copilot',description:'Evidence synthesis workflow that links generated claims to source passages and supports reviewer oversight.',tech:'Agentic AI · RAG · Evaluation',icon:'≋'},
  {category:'health',label:'Project concept',name:'Pharma SOP Assistant',description:'Document retrieval and question answering for pharmaceutical standard operating procedures.',tech:'Document AI · Retrieval',icon:'▤'},
  {category:'ml',label:'Case study',name:'Mobility Driver Churn',description:'Exploratory analysis and predictive modeling for driver retention.',tech:'Pandas · Classification · EDA',icon:'↗'},
@@ -64,7 +64,7 @@ function Header(){
  },[]);
  const {scrollYProgress}=useScroll();
  const progress=useSpring(scrollYProgress,{stiffness:130,damping:28});
- return <header><motion.div className="reading-progress" style={{scaleX:progress}}/><nav className="wrap"><a href="#home" className="brand"><span>SD</span> Srinivas<span className="accent">.</span></a><button id="menu" aria-expanded={menu} aria-label="Toggle navigation" onClick={()=>setMenu(v=>!v)}>Menu</button><div id="navlinks" className={menu?'open':''}>{navItems.map(item=><a key={item} href={'#'+item.toLowerCase()} className={active===item.toLowerCase()?'current':''} aria-current={active===item.toLowerCase()?'location':undefined} onClick={()=>setMenu(false)}>{item}</a>)}</div><button id="theme" aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' theme'} onClick={()=>setTheme(v=>v==='dark'?'light':'dark')}>{theme==='dark'?'☀':'☾'}</button></nav></header>
+ return <header><motion.div className="reading-progress" style={{scaleX:progress}}/><nav className="wrap"><a href="#home" className="brand"><span>SD</span> Srinivas Devarapalli<span className="accent">.</span></a><button id="menu" aria-expanded={menu} aria-label="Toggle navigation" onClick={()=>setMenu(v=>!v)}>Menu</button><div id="navlinks" className={menu?'open':''}>{navItems.map(item=><a key={item} href={'#'+item.toLowerCase()} className={active===item.toLowerCase()?'current':''} aria-current={active===item.toLowerCase()?'location':undefined} onClick={()=>setMenu(false)}>{item}</a>)}</div><button id="theme" aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' theme'} onClick={()=>setTheme(v=>v==='dark'?'light':'dark')}>{theme==='dark'?'☀':'☾'}</button></nav></header>
 }
 function RoleTicker(){
  const reduced=useReducedMotion();
@@ -101,7 +101,30 @@ function Projects(){
  const options: [Filter, string][]=[['all','All'],['health','Healthcare AI'],['ml','Machine learning'],['learn','Learning resources']];
  return <Section id="projects" eyebrow="PORTFOLIO" title="Selected Projects & Learning"><div className="filters" role="group" aria-label="Filter projects">{options.map(([value,label])=><button key={value} className={'filter '+(filter===value?'active':'')} aria-pressed={filter===value} onClick={()=>setFilter(value)}>{filter===value&&<motion.span layoutId="activeFilter" className="filter-highlight" transition={{type:'spring',stiffness:400,damping:32}}/>}<span className="filter-label">{label}</span></button>)}</div><motion.div layout className="grid projects"><AnimatePresence mode="popLayout">{projects.filter(p=>filter==='all'||p.category===filter).map(p=><motion.article layout key={p.name} initial={{opacity:0,scale:.96,y:14}} animate={{opacity:1,scale:1,y:0}} exit={{opacity:0,scale:.94}} transition={{duration:.3}} whileHover={{y:-6}}><div className="project-icon" aria-hidden="true">{p.icon}</div><span className="tag">{p.label}</span><h3>{p.name}</h3><p>{p.description}</p><span className="tech">{p.tech}</span>{p.url&&<ExternalLink href={p.url}>View repository</ExternalLink>}</motion.article>)}</AnimatePresence></motion.div></Section>;
 }
-function App(){return <MotionConfig reducedMotion="user"><Header/><main className="wrap"><Hero/><Section id="about" eyebrow="PROFILE" title="Engineering with purpose."><Reveal className="about-grid"><p className="lead">I bring 14+ years of software engineering experience, including mobile architecture and digital banking, together with hands-on AI and machine learning. My focus is on building agentic systems, retrieval-augmented applications and reliable production workflows.</p><div className="aside-note"><h3>Research interests</h3><p>AI/ML, Agents, Agentic AI, Healthcare AI, AI safety, medical robotics, robot learning and Quantum Computing.</p></div></Reveal></Section><Section id="experience" eyebrow="CAREER" title="Professional experience"><div className="timeline">{experience.map(e=><Reveal as="article" key={e.title}><div className="tag">{e.date}</div><h3>{e.title}</h3><p>{e.description}</p></Reveal>)}</div></Section><Section id="skills" eyebrow="TECHNICAL TOOLKIT" title="Skills & Technologies"><div className="grid skills">{skills.map(([name,list])=><Reveal as="article" key={name}><h3>{name}</h3><div className="skill-tags">{list.split(',').map(item=><span key={item}>{item}</span>)}</div></Reveal>)}</div></Section><Section id="education" eyebrow="CONTINUOUS LEARNING" title="Education"><Reveal className="education"><div className="edu-mark">MS</div><div><h3>Master's Program in Data Science & Machine Learning</h3><p>Scaler Neovarsity · Woolf University</p><p>Machine Learning, Deep Learning, Statistics, Data Engineering and Applied AI.</p></div></Reveal></Section><Projects/><Section id="contact" eyebrow="CONTACT" title="Let's connect." className="contact"><Reveal><p>Interested in AI engineering, healthcare technology, and building intelligent products.</p><div className="actions"><ExternalLink className="primary" href={linkedin}>LinkedIn</ExternalLink><ExternalLink className="secondary" href={github}>GitHub</ExternalLink></div></Reveal></Section></main><footer className="wrap">© 2026 Srinivas Devarapalli <a href="#home">Back to top</a></footer></MotionConfig>}
+function App(){return <MotionConfig reducedMotion="user"><Header/><main className="wrap"><Hero/><Section id="about" eyebrow="PROFILE" title="Engineering with purpose."><Reveal className="about-grid"><p className="lead">I bring 14+ years of software engineering experience, including mobile architecture and digital banking, together with hands-on AI and machine learning. My focus is on building agentic systems, retrieval-augmented applications and reliable production workflows.</p><div className="aside-note"><h3>Research interests</h3><p>AI/ML, Agents, Agentic AI, Healthcare AI, AI safety, medical robotics, robot learning and Quantum Computing.</p></div></Reveal></Section><Section id="experience" eyebrow="CAREER" title="Professional Experience"><div className="timeline">{experience.map(e=><Reveal as="article" key={e.title}><div className="tag">{e.date}</div><h3>{e.title}</h3><p>{e.description}</p></Reveal>)}</div></Section>
+<Section id="skills" eyebrow="TECHNICAL TOOLKIT" title="Skills & Technologies"><div className="grid skills">{skills.map(([name,list])=><Reveal as="article" key={name}><h3>{name}</h3><div className="skill-tags">{list.split(',').map(item=><span key={item}>{item}</span>)}</div></Reveal>)}</div></Section>
+<Section id="education" eyebrow="CONTINUOUS LEARNING" title="Education">
+  <div style={{ display: 'grid', gap: 20 }}>
+    <Reveal className="education">
+      <div className="edu-mark">MS</div>
+      <div>
+        <h3>Master's Program in Data Science & Machine Learning</h3>
+        <p>Scaler Neovarsity · Woolf University | 2024–2026</p>
+        <p>Machine Learning, Deep Learning, Statistics, Data Engineering and Applied AI.</p>
+      </div>
+    </Reveal>
+
+    <Reveal className="education">
+      <div className="edu-mark">ME</div>
+      <div>
+        <h3>Master of Engineering (M.E.) in Communication Systems</h3>
+        <p>Vels University | 2009–2011</p>
+        <p>Electronics and communication systems, with a focus on signal processing and wireless networks.</p>
+      </div>
+    </Reveal>
+  </div>
+</Section>
+<Projects/><Section id="contact" eyebrow="CONTACT" title="Let's connect." className="contact"><Reveal><p>Interested in AI engineering, healthcare technology, and building intelligent products.</p><div className="actions"><ExternalLink className="primary" href={linkedin}>LinkedIn</ExternalLink><ExternalLink className="secondary" href={github}>GitHub</ExternalLink></div></Reveal></Section></main><footer className="wrap">© 2026 Srinivas Devarapalli <a href="#home">Back to top</a></footer></MotionConfig>}
 const mount = document.getElementById('root');
 if (!mount) throw new Error('Portfolio root element missing');
 createRoot(mount).render(<App/>);
