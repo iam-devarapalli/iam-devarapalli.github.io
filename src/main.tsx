@@ -18,7 +18,7 @@ const experience: Experience[]=[
  {date:'2012–2019',title:'Earlier Mobile Engineering',description:'VarNaA Studio, The Seven Tech Labs, Varaha Consulting Pvt Ltd, Dhanush InfoTech, ITWare India and EGlobal InfoTech. Developed Android, Cordova and Ionic applications for fintech and government clients.'}
 ];
 const skills: [string, string][]=[
- ['Agentic AI & LLMs','LangChain,LangGraph,LangSmith,RAG,Agentic RAG,MCP,Transformers,Vector databases,Agent Memory,Tool Calling, LLM Evaluation'],
+ ['Agentic AI & LLMs','LangChain,LangGraph,LangSmith,RAG,Agentic RAG,MCP,Transformers,Vector databases,Agent Memory,Tool Calling, LLM Evaluation,Embeddings'],
  ['Data Science & Machine Learning','Python,SQL,NumPy,Pandas,SciPy,Matplotlib, Seaborn, Plotly,scikit-learn, PyTorch, TensorFlow,XGBoost, LightGBM,Statistics, EDA, Feature Engineering,Model Evaluation, Deep Learning,Time Series Analysis,Recommender Systems, NLP, Computer Vision'],
  ['MLOps & Backend','FastAPI,Flask,Docker,MLflow,AWS SageMaker,ECS,ECR,CI/CD'],
  ['Full-Stack & Mobile','TypeScript,React,React Native,Android,Python,Java,FastAPIs,REST APIs']
