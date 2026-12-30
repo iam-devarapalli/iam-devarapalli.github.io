@@ -70,3 +70,13 @@ html[data-theme=light] .hero-copy h1 .hero-name{background:none;color:var(--acce
 .projects article:hover .project-icon{transform:rotate(-6deg) scale(1.12);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 18%,transparent)}
 @keyframes name-shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.hero-copy h1 .hero-name{animation:none}}
+/* Education Card Spacing */
+.education + .education {
+  margin-top: 20px;
+}
+
+.edu-mark {
+  min-width: 88px;
+  text-align: center;
+  flex-shrink: 0;
+}
