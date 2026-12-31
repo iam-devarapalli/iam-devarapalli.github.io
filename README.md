@@ -6,7 +6,7 @@ A responsive personal portfolio built with React, TypeScript, Vite and Framer Mo
 ```bash
 npm install
 npm run dev
-```
+```.
 
 ## Build
 ```bash
